@@ -1,0 +1,6 @@
+import { PageIntro, FeeTable, ContactStrip, Callout } from '../components/UI'
+import { siteContent } from '../data/siteContent'
+export default function CareerGuidance({lang}) {
+ const c=siteContent.career
+ return <><PageIntro eyebrow={lang==='en'?'ASSESSMENT & COUNSELLING':'मूल्यमापन व समुपदेशन'} title={siteContent.labels[lang].career} description={lang==='en'?'Aptitude assessment, exam support and neuro-psychological counselling.':'कल चाचणी, परीक्षा मार्गदर्शन व न्यूरो-सायकोलॉजिकल समुपदेशन.'}/><section className="section-pad"><div className="container-wide max-w-4xl"><h2 className="content-title">{lang==='en'?'Guidance fees':'मार्गदर्शन फी'}</h2><FeeTable items={c.fees} lang={lang}/><p className="fee-note">{siteContent.labels[lang].feeNote}</p><h2 className="content-title mt-10">{lang==='en'?'Enquiries':'चौकशीसाठी संपर्क'}</h2><ContactStrip phone={c.contact.phone} name={lang==='en'?c.contact.name:c.contact.nameMr} lang={lang}/></div></section><section className="pb-16"><div className="container-wide"><Callout lang={lang}/></div></section></>
+}

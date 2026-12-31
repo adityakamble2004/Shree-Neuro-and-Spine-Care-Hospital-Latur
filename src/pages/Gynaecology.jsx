@@ -1,0 +1,6 @@
+import { PageIntro, BulletGrid, Callout } from '../components/UI'
+import { siteContent } from '../data/siteContent'
+export default function Gynaecology({lang}) {
+ const items=siteContent.gynaecology[lang]
+ return <><PageIntro eyebrow={lang==='en'?'WOMEN’S HEALTH':'महिलांचे आरोग्य'} title={siteContent.labels[lang].gynaecology} description={lang==='en'?'Gynaecology, obstetrics and infertility-related services listed by the center.':'केंद्रात नमूद केलेल्या स्त्रीरोग, प्रसूती व वंध्यत्वविषयक सेवा.'}/><section className="section-pad"><div className="container-wide"><div className="service-feature"><div className="feature-symbol">♀</div><div><p className="eyebrow">{lang==='en'?'DR. PRACHI RUIKAR':'डॉ. प्राची रुईकर'}</p><h2>{lang==='en'?'Gynaecologist, Obstetrician and Infertility Specialist':'स्त्रीरोगतज्ज्ञ, प्रसूतीतज्ज्ञ व वंध्यत्व उपचारतज्ज्ञ'}</h2><p>{lang==='en'?'MBBS, DGO':'एम.बी.बी.एस., डी.जी.ओ.'}</p></div></div><h2 className="content-title mt-10">{lang==='en'?'Services':'सेवा'}</h2><BulletGrid items={items}/><p className="mt-6 text-sm text-slate-500">{lang==='en'?'Please call to confirm availability and details for a particular service.':'विशिष्ट सेवांची उपलब्धता व तपशील जाणून घेण्यासाठी कृपया फोन करा.'}</p></div></section><section className="pb-16"><div className="container-wide"><Callout lang={lang}/></div></section></>
+}

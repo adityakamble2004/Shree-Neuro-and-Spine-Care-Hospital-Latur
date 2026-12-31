@@ -1,0 +1,6 @@
+import { PageIntro, FeeTable, ContactStrip, Callout } from '../components/UI'
+import { siteContent } from '../data/siteContent'
+export default function Physiotherapy({lang}) {
+ const p=siteContent.physiotherapy
+ return <><PageIntro eyebrow={lang==='en'?'MOVEMENT & REHABILITATION':'हालचाल व पुनर्वसन'} title={siteContent.labels[lang].physiotherapy} description={lang==='en'?'Physiotherapy modalities and exercise services.':'फिजिओथेरपी उपचार पद्धती व व्यायाम सेवा.'}/><section className="section-pad"><div className="container-wide max-w-4xl"><h2 className="content-title">{lang==='en'?'Physiotherapy fees':'फिजिओथेरपी फी'}</h2><FeeTable items={p.fees} lang={lang}/><p className="fee-note">{siteContent.labels[lang].feeNote}</p><div className="portable-note mt-4">{lang==='en'?'Home visits available.':'घरी येऊन सेवा उपलब्ध आहे.'}</div><h2 className="content-title mt-10">{lang==='en'?'For physiotherapy enquiries':'फिजिओथेरपीसाठी संपर्क'}</h2><div className="grid gap-3 sm:grid-cols-2">{p.contacts.map(c=><ContactStrip key={c.phone} phone={c.phone} name={lang==='en'?c.name:c.nameMr} lang={lang}/>)}</div></div></section><section className="pb-16"><div className="container-wide"><Callout lang={lang}/></div></section></>
+}
